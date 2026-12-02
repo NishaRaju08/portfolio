@@ -4,6 +4,8 @@ export type Project = {
   tags: string[];
   image: string;
   demo?: string;
+  demoLabel?: string;
+  github?: string;
   category: string;
   icon: string;
   featured?: boolean;
@@ -11,6 +13,34 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    slug: 'shift-ready',
+    title: 'Shift Ready',
+    tags: ['Next.js', 'React', 'Tailwind CSS', 'Supabase', 'SerpAPI'],
+    image: '/images/shiftReady.png',
+    github: 'https://github.com/NishaRaju08/shift-ready',
+    demo: 'https://drive.google.com/file/d/1YPzVs1_k6f8AFGC-Ii9t7sOi6uFP02s6/view?usp=drive_link',
+    demoLabel: 'Watch Demo',
+    category: 'WEB · TOOLING',
+    icon: 'swap_horiz',
+    featured: true,
+    description:
+      'Shift Ready is a signed-in workspace for mid-migration teams. Paste a package.json or name a library, search live documentation through SerpAPI, then save the finding under a name you can reopen or share.\n\nTools:\n• Upgrade — package.json + published npm target → shift score, install/codemod kit, GitHub / docs / npm links.\n• Integrations — framework + library (Stripe, Clerk, …) → official setup references.\n• Alternatives — framework + need (chat UI, auth, …) → ranked OSS vs paid options with exact URLs.\n• History — saved findings with filterable reports, inspect, and public share links.\n\nOutcome: A practical migration workspace that turns messy upgrades into scored, sourced, shareable reports.',
+  },
+  {
+    slug: 'fitmind',
+    title: 'FITMIND',
+    tags: ['Expo', 'React Native', 'MediaPipe', 'Agora', 'Gemini'],
+    image: '/images/fitmind.png',
+    github: 'https://github.com/NishaRaju08/fitmind',
+    demo: 'https://drive.google.com/file/d/1lzMyJZhcxLTQDWyViqhwBpRaneY3YYar/view?usp=drive_link',
+    demoLabel: 'Watch Demo',
+    category: 'MOBILE · AI',
+    icon: 'fitness_center',
+    featured: true,
+    description:
+      'Most fitness apps count after you tap. FITMIND watches the set as it happens.\n\nYour phone finds joints on-device with MediaPipe. Full reps increment. Shallow reps get a push to go deeper. A voice coach counts out loud, corrects form, and answers mid-set — “how many left?” — like someone standing just off camera.\n\nNo extra hardware. Video stays on the device. The session feels like a live class, not a spreadsheet.\n\nCapabilities:\n• Form — real-time skeleton + cues for back, knees, depth, and elbows.\n• Reps — honest counting for full range only, not almost.\n• Voice — hands-free, interruptible coaching through the set.\n• Log — history after you finish with sets, time, and consistency.\n\nOutcome: A live AI gym coach in your pocket — on-device pose, live voice, and honest reps.',
+  },
   {
     slug: 'drifthome',
     title: 'DriftHome',
@@ -24,6 +54,7 @@ export const projects: Project[] = [
     ],
     image: '/images/drifthome.png',
     demo: 'https://play.google.com/store/apps/details?id=com.laddr',
+    demoLabel: 'View on Play Store',
     category: 'MOBILE',
     icon: 'home',
     featured: true,
@@ -48,6 +79,7 @@ export const projects: Project[] = [
     category: 'MOBILE',
     tags: ['React Native', 'Firebase', 'i18next', 'Push Notifications'],
     demo: 'https://play.google.com/store/apps/details?id=com.ecoaging',
+    demoLabel: 'View on Play Store',
     icon: 'eco',
     description:
       'Climate education platforms struggled with low retention and poor accessibility across language barriers and demographics.\n\nBuilt a gamified multilingual platform with quizzes, badges, push notifications, and i18next localization — achieving 80% user retention improvement.',

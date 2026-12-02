@@ -111,7 +111,18 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               >
                 {project.icon}
               </span>
-              View on Play Store
+              {project.demoLabel ?? 'View Live Demo'}
+            </a>
+          ) : null}
+          {project.github ? (
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="brutalist-button inline-flex items-center gap-3 bg-secondary text-on-secondary font-bold px-6 py-3 rounded-lg transition-all"
+            >
+              <span className="material-symbols-outlined">code</span>
+              View on GitHub
             </a>
           ) : null}
           <Link
