@@ -47,7 +47,7 @@ export default function Projects() {
           </h2>
           <p className="text-lg text-on-surface-variant max-w-xl leading-relaxed">
             A showcase of my recent work and side projects — focused on scalable
-            mobile apps, elegant code, and playful user experiences.
+            web and mobile products, elegant code, and playful user experiences.
           </p>
         </motion.header>
 
@@ -130,7 +130,7 @@ export default function Projects() {
           className="mt-section text-center"
         >
           <a
-            href="https://github.com/nisharaju0809"
+            href="https://github.com/NishaRaju08"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 bg-tertiary text-on-tertiary font-bold px-8 py-4 rounded-lg neo-brutalist-shadow transition-all"

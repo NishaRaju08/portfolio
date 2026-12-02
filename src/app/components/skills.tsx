@@ -32,7 +32,7 @@ const skillCategories = [
   {
     title: 'Frontend Development',
     icon: FiCode,
-    accent: 'lavender',
+    accent: 'teal',
     skills: [
       { name: 'TypeScript', icon: SiTypescript },
       { name: 'JavaScript', icon: SiJavascript },
@@ -57,7 +57,7 @@ const skillCategories = [
   {
     title: 'DevOps & Tools',
     icon: FiTool,
-    accent: 'lavender',
+    accent: 'teal',
     skills: [
       { name: 'GitHub Actions', icon: SiGit },
       { name: 'EAS / OTA', icon: SiExpo },
@@ -104,7 +104,7 @@ export default function Skills() {
               className={`glass-panel p-6 md:p-8 rounded-xl ${
                 index === 0 || index === 2
                   ? 'md:col-span-2 neo-brutal-shadow-mint'
-                  : 'neo-brutal-shadow-lavender'
+                  : 'neo-brutal-shadow-teal'
               }`}
             >
               <div className="flex items-center gap-3 mb-6">
@@ -151,7 +151,8 @@ export default function Skills() {
                 Available for Collaboration
               </h4>
               <p className="text-on-surface-variant">
-                Open to React Native and full-stack roles — healthcare, social,
+                Open to software engineering roles across web, mobile and
+                full-stack — healthcare, social,
                 and fintech experience with AI and real-time systems.
               </p>
             </div>
@@ -167,7 +168,7 @@ export default function Skills() {
             initial={{ opacity: 0, y: 24 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ delay: 0.45 }}
-            className="glass-panel p-6 md:p-8 rounded-xl neo-brutal-shadow-lavender"
+            className="glass-panel p-6 md:p-8 rounded-xl neo-brutal-shadow-teal"
           >
             <h4 className="font-headline text-2xl font-semibold mb-6 text-on-surface">
               Also Comfortable With

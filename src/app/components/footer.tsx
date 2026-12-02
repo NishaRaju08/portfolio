@@ -28,7 +28,7 @@ export default function Footer() {
         <div className="flex gap-12">
           <a
             className="text-on-surface-variant hover:text-tertiary-fixed transition-all hover:scale-105 font-code text-sm"
-            href="https://github.com/NishaRaju0809"
+            href="https://github.com/NishaRaju08"
             target="_blank"
             rel="noopener noreferrer"
           >

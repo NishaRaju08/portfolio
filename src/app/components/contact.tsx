@@ -70,6 +70,25 @@ export default function Contact() {
               </div>
             </div>
             <div className="space-y-6">
+              <div className="flex items-center gap-4">
+                <div className="relative w-14 h-14 shrink-0 overflow-hidden rounded-full ring-2 ring-tertiary/70 shadow-[0_0_24px_rgba(113,216,200,0.35)]">
+                  <Image
+                    src="/images/nisha.jpeg"
+                    alt="Nisha Raju"
+                    fill
+                    sizes="56px"
+                    className="object-cover object-[center_18%]"
+                  />
+                </div>
+                <div>
+                  <p className="font-headline text-base font-semibold leading-tight text-on-surface">
+                    Nisha Raju
+                  </p>
+                  <p className="font-code text-[11px] uppercase tracking-widest text-tertiary mt-1">
+                    Software Engineer · Web, Mobile &amp; AI
+                  </p>
+                </div>
+              </div>
               <h2 className="font-display text-[40px] sm:text-[56px] lg:text-[64px] font-extrabold text-on-surface leading-none">
                 Let&apos;s <span className="text-tertiary text-glow">Connect</span>
               </h2>
@@ -94,7 +113,7 @@ export default function Contact() {
               </a>
               <a
                 className="glass-panel px-6 py-3 rounded-xl flex items-center gap-1 text-on-surface-variant hover:text-tertiary hover:border-tertiary transition-all"
-                href="https://github.com/NishaRaju0809"
+                href="https://github.com/NishaRaju08"
                 target="_blank"
                 rel="noopener noreferrer"
               >

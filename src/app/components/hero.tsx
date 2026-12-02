@@ -2,18 +2,42 @@
 
 import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { FaLinkedin, FaGithub, FaEnvelope } from 'react-icons/fa';
+import { FaCode, FaGlobe, FaRobot } from 'react-icons/fa';
+import { SiReact } from 'react-icons/si';
 import Image from 'next/image';
 
-const techStack = [
-  { name: 'TYPESCRIPT', icon: 'terminal' },
-  { name: 'REACT NATIVE', icon: 'smartphone' },
-  { name: 'EXPO', icon: 'rocket_launch' },
-  { name: 'NEXT.JS', icon: 'bolt' },
-  { name: 'FIREBASE', icon: 'database' },
-  { name: 'REDUX', icon: 'sync' },
-  { name: 'OPENAI', icon: 'psychology' },
-  { name: 'TAILWIND', icon: 'brush' },
+const floatingTiles = [
+  {
+    Icon: SiReact,
+    label: 'React & React Native',
+    className: 'left-2 sm:-left-12 top-[16%]',
+    delay: '0s',
+  },
+  {
+    Icon: FaGlobe,
+    label: 'Web applications',
+    className: 'left-2 sm:-left-10 bottom-[32%]',
+    delay: '1s',
+  },
+  {
+    Icon: FaCode,
+    label: 'Software engineering',
+    className: 'right-2 sm:-right-12 top-[24%]',
+    delay: '0.5s',
+  },
+  {
+    Icon: FaRobot,
+    label: 'AI features',
+    className: 'right-2 sm:-right-10 bottom-[38%]',
+    delay: '1.5s',
+  },
+];
+
+const stats = [
+  { icon: 'work_outline', value: '3+', label: 'Years Experience' },
+  { icon: 'deployed_code', value: '20+', label: 'Projects' },
+  { icon: 'devices', value: 'Web + Mobile', label: 'Platforms' },
+  { icon: 'memory', value: 'AI', label: 'Integrations' },
 ];
 
 export default function Hero() {
@@ -21,10 +45,10 @@ export default function Hero() {
 
   useEffect(() => {
     const onMove = (e: MouseEvent) => {
-      const x = (e.clientX - window.innerWidth / 2) / 50;
-      const y = (e.clientY - window.innerHeight / 2) / 50;
+      const x = (e.clientX - window.innerWidth / 2) / 60;
+      const y = (e.clientY - window.innerHeight / 2) / 60;
       if (imgWrapRef.current) {
-        imgWrapRef.current.style.transform = `translate(${x}px, ${y}px) rotate(${x / 10}deg)`;
+        imgWrapRef.current.style.transform = `translate(${x}px, ${y}px)`;
       }
     };
     window.addEventListener('mousemove', onMove);
@@ -32,188 +56,235 @@ export default function Hero() {
   }, []);
 
   return (
-    <section className="pt-[120px] pb-section">
-      <div className="max-w-7xl mx-auto px-gutter grid grid-cols-1 lg:grid-cols-12 gap-12 items-center min-h-[70vh]">
-        <div className="lg:col-span-7 flex flex-col items-start gap-6 z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-1 px-3 py-1 bg-tertiary/10 border border-tertiary/20 rounded-full text-tertiary font-label text-[12px] font-bold tracking-[0.1em] uppercase"
-          >
-            <span className="w-2 h-2 rounded-full bg-tertiary animate-pulse" />
-            Available for projects
-          </motion.div>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="font-display text-[40px] sm:text-[56px] lg:text-[64px] font-extrabold leading-[1.1] tracking-[-0.02em] text-on-surface"
-          >
-            <span className="block text-tertiary text-glow mb-1">Nisha Raju</span>
-            Building <span className="text-tertiary">Tomorrow</span> with Code &amp;
-            Creativity
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="font-body text-lg text-on-surface-variant max-w-xl leading-relaxed"
-          >
-            Software Engineer with{' '}
-            <span className="text-tertiary font-semibold">3 years</span> shipping
-            production{' '}
-            <span className="text-tertiary font-semibold">React Native</span> apps
-            across iOS and Android in healthcare, social, and fintech domains.
-            Skilled in TypeScript, Redux Toolkit, Firebase, and CI/CD with Expo/EAS
-            — plus{' '}
-            <span className="text-secondary font-semibold">AI API integration</span>{' '}
-            and real-time services.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 }}
-            className="flex flex-wrap gap-6 mt-3"
-          >
-            <a
-              href="#projects"
-              className="bg-tertiary text-on-tertiary px-8 py-4 rounded-lg font-bold text-lg neo-brutalist-shadow flex items-center gap-3 transition-all group"
-            >
-              View My Work
-              <span className="material-symbols-outlined group-hover:translate-x-1 transition-transform">
-                arrow_forward
-              </span>
-            </a>
-            <a
-              href="/Nisha_Raju_Resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="border border-secondary text-secondary px-8 py-4 rounded-lg font-bold text-lg hover:bg-secondary/10 transition-colors flex items-center gap-3"
-            >
-              Download Resume
-              <span className="material-symbols-outlined">download</span>
-            </a>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.4 }}
-            className="flex gap-3 mt-2"
-          >
-            {[
-              {
-                href: 'https://www.linkedin.com/in/nisha-raju/',
-                icon: FaLinkedin,
-                label: 'LinkedIn',
-              },
-              {
-                href: 'https://github.com/NishaRaju0809',
-                icon: FaGithub,
-                label: 'GitHub',
-              },
-              {
-                href: 'mailto:nisharaju961@gmail.com',
-                icon: FaEnvelope,
-                label: 'Email',
-              },
-            ].map((social) => (
-              <a
-                key={social.label}
-                href={social.href}
-                target={social.href.startsWith('http') ? '_blank' : undefined}
-                rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                aria-label={social.label}
-                className="glass-panel p-3 rounded-xl text-on-surface-variant hover:text-tertiary transition-colors"
-              >
-                <social.icon className="text-xl" />
-              </a>
-            ))}
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.45 }}
-            className="grid grid-cols-3 gap-3 sm:gap-6 w-full max-w-lg mt-12"
-          >
-            {[
-              { value: '3', label: 'Years' },
-              { value: 'iOS · Android', label: 'Platforms' },
-              { value: 'AI', label: 'Integrations' },
-            ].map((stat) => (
-              <div
-                key={stat.label}
-                className="glass-panel p-3 sm:p-4 rounded-xl text-center flex flex-col items-center justify-center min-h-[88px]"
-              >
-                <div className="font-headline text-sm sm:text-lg font-semibold text-tertiary leading-snug">
-                  {stat.value}
-                </div>
-                <div className="font-code text-[10px] sm:text-xs opacity-70 uppercase tracking-widest mt-1">
-                  {stat.label}
-                </div>
-              </div>
-            ))}
-          </motion.div>
-        </div>
-
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.25 }}
-          className="lg:col-span-5 relative flex justify-center items-center"
-        >
-          <div className="relative w-full aspect-square max-w-md">
-            <div className="absolute inset-0 bg-tertiary/20 rounded-full blur-[100px] animate-pulse" />
-            <div className="absolute -top-10 -right-10 glass-panel p-6 rounded-xl rotate-12 z-0 hidden md:block">
-              <div className="font-code text-sm text-tertiary">
-                {'<div class="future">'}
-              </div>
-            </div>
-            <div className="absolute -bottom-5 -left-10 glass-panel p-6 rounded-xl -rotate-6 z-0 hidden md:block">
-              <div className="font-code text-sm text-secondary">
-                {"import { magic } from 'ui'"}
-              </div>
-            </div>
-            <div className="relative z-10 w-full h-full flex items-center justify-center">
-              <div
-                ref={imgWrapRef}
-                className="relative w-full h-full transition-transform duration-300"
-              >
-                <Image
-                  src="/images/illustrations/hero-dev.png"
-                  alt="Developer illustration"
-                  fill
-                  priority
-                  className="object-contain drop-shadow-[0_0_40px_rgba(113,216,200,0.25)]"
-                />
-              </div>
-            </div>
-          </div>
-        </motion.div>
+    <section
+      id="home"
+      className="relative isolate overflow-hidden flex min-h-screen flex-col pt-[96px] lg:pt-[96px] pb-6"
+    >
+      {/* Reference background: dark teal waves + grid */}
+      <div aria-hidden className="absolute inset-0 -z-10">
+        <Image
+          src="/images/bg.png"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#030f16]/40 via-transparent to-[#04141d]/70" />
       </div>
 
-      <div className="mt-section overflow-hidden py-12 bg-surface-container-lowest/50 backdrop-blur-sm border-y border-secondary/10">
-        <div className="flex whitespace-nowrap gap-20 animate-marquee items-center opacity-50 hover:opacity-100 transition-opacity">
-          {[0, 1].map((copy) => (
-            <div key={copy} className="flex gap-20 items-center">
-              {techStack.map((tech) => (
-                <span
-                  key={`${copy}-${tech.name}`}
-                  className="font-label text-2xl font-bold tracking-[0.1em] flex items-center gap-3 text-on-surface"
+      <div className="max-w-7xl mx-auto px-gutter w-full flex-1 flex flex-col justify-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-8 items-center">
+          {/* ---- Copy ---- */}
+          <div className="lg:col-span-7 flex flex-col items-start z-10">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.06] px-4 py-1.5 backdrop-blur-sm"
+            >
+              <span className="w-2 h-2 rounded-full bg-tertiary shadow-[0_0_10px_rgba(113,216,200,0.9)] animate-pulse" />
+              <span className="text-[13px] font-medium text-white/85">
+                Software Engineer
+              </span>
+            </motion.div>
+
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.08 }}
+              className="mt-6 font-display text-[54px] sm:text-[72px] lg:text-[84px] font-extrabold leading-[1.02] tracking-[-0.02em] text-white"
+            >
+              Nisha{' '}
+              <span className="relative inline-block text-tertiary">
+                Raju
+                <svg
+                  aria-hidden
+                  className="absolute -bottom-3 left-0 w-full text-tertiary/80"
+                  viewBox="0 0 220 22"
+                  fill="none"
+                  preserveAspectRatio="none"
                 >
-                  <span className="material-symbols-outlined text-tertiary">
-                    {tech.icon}
-                  </span>
-                  {tech.name}
+                  <path
+                    d="M4 13 C 60 5, 130 20, 216 7 M28 19 C 90 13, 150 20, 206 13"
+                    stroke="currentColor"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </span>
+            </motion.h1>
+
+            <motion.h2
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.18 }}
+              className="mt-7 font-headline text-[26px] sm:text-[32px] lg:text-[34px] font-semibold leading-[1.3] text-white max-w-xl"
+            >
+              I build polished software that turns complex ideas into{' '}
+              <span className="text-tertiary">simple products.</span>
+            </motion.h2>
+
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.26 }}
+              className="mt-5 text-[15px] sm:text-base leading-relaxed text-white/60 max-w-lg"
+            >
+              Software Engineer with 3+ years of experience building web and
+              mobile applications — React, Next.js, React Native and
+              TypeScript — with a passion for clean code, beautiful UI and
+              intelligent, AI-powered solutions.
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.34 }}
+              className="mt-8 flex flex-wrap items-center gap-4"
+            >
+              <a
+                href="#projects"
+                className="group inline-flex items-center gap-2.5 rounded-full bg-tertiary px-7 py-3.5 font-headline text-[15px] font-bold text-[#03211c] shadow-[0_10px_36px_-8px_rgba(113,216,200,0.65)] transition-all hover:shadow-[0_14px_44px_-8px_rgba(113,216,200,0.8)] hover:-translate-y-0.5"
+              >
+                View My Work
+                <span className="material-symbols-outlined text-[19px] transition-transform group-hover:translate-x-1">
+                  arrow_forward
                 </span>
-              ))}
+              </a>
+              <a
+                href="#contact"
+                className="group inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-white/[0.04] px-7 py-3.5 font-headline text-[15px] font-bold text-white backdrop-blur-sm transition-all hover:border-tertiary/60 hover:text-tertiary"
+              >
+                Let&apos;s Talk
+                <span className="material-symbols-outlined text-[19px] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                  arrow_outward
+                </span>
+              </a>
+            </motion.div>
+          </div>
+
+          {/* ---- Portrait ---- */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96, y: 16 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ delay: 0.25, duration: 0.5 }}
+            className="lg:col-span-5 relative flex justify-center items-center z-10"
+          >
+            <div className="relative w-full max-w-[340px] sm:max-w-[360px]">
+              <div
+                aria-hidden
+                className="absolute inset-8 bg-tertiary/20 rounded-full blur-[90px] animate-pulse"
+              />
+              <div
+                ref={imgWrapRef}
+                className="relative transition-transform duration-300 ease-out will-change-transform"
+              >
+                <span
+                  aria-hidden
+                  className="material-symbols-outlined absolute -top-7 -right-3 sm:-right-6 z-20 text-[26px] text-tertiary"
+                  style={{ fontVariationSettings: "'FILL' 1" }}
+                >
+                  auto_awesome
+                </span>
+
+                <div className="group relative aspect-[4/5] w-full overflow-hidden rounded-[28px] border border-white/15 shadow-[0_36px_90px_-28px_rgba(0,0,0,0.85)] ring-1 ring-tertiary/20">
+                  <Image
+                    src="/images/nisha.jpeg"
+                    alt="Nisha Raju — Software Engineer"
+                    fill
+                    priority
+                    sizes="(max-width: 640px) 90vw, 400px"
+                    className="object-cover object-[center_16%] transition-transform duration-700 group-hover:scale-[1.03]"
+                  />
+                  <div
+                    aria-hidden
+                    className="absolute inset-0 bg-gradient-to-t from-[#04141d]/35 via-transparent to-transparent"
+                  />
+                </div>
+
+                {/* Floating tech tiles */}
+                {floatingTiles.map((tile) => (
+                  <div
+                    key={tile.label}
+                    aria-hidden
+                    className={`float-anim absolute z-20 hidden sm:flex h-[52px] w-[52px] items-center justify-center rounded-[14px] border border-tertiary/25 bg-[#071c28]/85 shadow-[0_14px_36px_-10px_rgba(0,0,0,0.8)] backdrop-blur-md ${tile.className}`}
+                    style={{ animationDelay: tile.delay }}
+                  >
+                    <tile.Icon className="text-[24px] text-tertiary" />
+                  </div>
+                ))}
+
+                {/* Name strip overlapping the portrait */}
+                <div className="absolute -bottom-7 left-1/2 z-20 flex w-[106%] max-w-[440px] -translate-x-1/2 items-center gap-3 sm:gap-4 rounded-2xl border border-tertiary/25 bg-[#061722]/92 px-4 sm:px-5 py-3.5 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.9)] backdrop-blur-md">
+                  <div className="flex items-start gap-2.5 min-w-0">
+                    <span className="mt-[7px] w-2 h-2 shrink-0 rounded-full bg-tertiary shadow-[0_0_8px_rgba(113,216,200,0.9)]" />
+                    <div className="min-w-0">
+                      <p className="font-headline text-[13px] font-bold uppercase tracking-[0.08em] text-white whitespace-nowrap">
+                        Nisha Raju
+                      </p>
+                      <p className="text-[11px] leading-tight text-tertiary mt-0.5 whitespace-nowrap">
+                        Software Engineer
+                      </p>
+                    </div>
+                  </div>
+                  <div aria-hidden className="h-9 w-px shrink-0 bg-white/15" />
+                  <p className="text-[11px] sm:text-xs text-white/75 whitespace-nowrap">
+                    Web &nbsp;•&nbsp; Mobile &nbsp;•&nbsp; AI
+                  </p>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+
+        {/* ---- Stats bar ---- */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.45 }}
+          className="mt-20 lg:mt-10 grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-7 rounded-2xl border border-white/10 bg-[#07141f]/75 px-6 sm:px-8 py-5 shadow-[0_28px_70px_-30px_rgba(0,0,0,0.9)] backdrop-blur-md lg:divide-x lg:divide-white/10"
+        >
+          {stats.map((stat) => (
+            <div
+              key={stat.label}
+              className="flex items-center justify-center gap-4 lg:px-4"
+            >
+              <span className="flex shrink-0 items-center gap-1.5 text-tertiary">
+                <span className="material-symbols-outlined text-[30px]">
+                  {stat.icon}
+                </span>
+              </span>
+              <span>
+                <span className="block font-headline text-lg sm:text-xl font-bold leading-tight text-white whitespace-nowrap">
+                  {stat.value}
+                </span>
+                <span className="block text-xs text-white/55 mt-0.5">
+                  {stat.label}
+                </span>
+              </span>
             </div>
           ))}
-        </div>
+        </motion.div>
+
+        {/* ---- Scroll cue ---- */}
+        <motion.a
+          href="#about"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.65 }}
+          className="mx-auto mt-5 flex flex-col items-center text-white/50 transition-colors hover:text-tertiary"
+          aria-label="Scroll down to About"
+        >
+          <span className="material-symbols-outlined text-[20px] animate-bounce">
+            arrow_downward
+          </span>
+          <span className="mt-1 text-[11px] font-medium tracking-wide">
+            Scroll Down
+          </span>
+          <span className="material-symbols-outlined text-[15px] -mt-0.5">
+            keyboard_arrow_down
+          </span>
+        </motion.a>
       </div>
     </section>
   );

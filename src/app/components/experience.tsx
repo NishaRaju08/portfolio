@@ -108,7 +108,7 @@ function TimelineDot({
       className={`w-12 h-12 rounded-full bg-surface-container-high border-2 flex items-center justify-center z-20 shrink-0 ${
         isMint
           ? 'border-tertiary shadow-[0_0_10px_rgba(113,216,200,0.8)]'
-          : 'border-secondary shadow-[0_0_10px_rgba(187,197,240,0.8)]'
+          : 'border-secondary shadow-[0_0_10px_rgba(168,218,220,0.8)]'
       }`}
     >
       <span
@@ -134,7 +134,7 @@ function ExperienceCard({
   return (
     <div
       className={`glass-panel p-6 rounded-xl inline-block w-full text-left ${
-        isMint ? 'neo-brutal-shadow-mint' : 'neo-brutal-shadow-lavender'
+        isMint ? 'neo-brutal-shadow-mint' : 'neo-brutal-shadow-teal'
       } transform group-hover:-translate-y-2 transition-transform`}
     >
       <div className="flex flex-wrap items-center gap-2 mb-1">

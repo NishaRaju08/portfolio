@@ -2,6 +2,7 @@
 
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
+import Image from 'next/image';
 import { FaCss3Alt } from 'react-icons/fa';
 import {
   SiHtml5,
@@ -24,7 +25,7 @@ const techTiles = [
   {
     Icon: SiReact,
     label: 'React Native',
-    accent: 'lavender' as const,
+    accent: 'teal' as const,
     delay: '0.2s',
     iconColor: '#61DAFB',
   },
@@ -38,7 +39,7 @@ const techTiles = [
   {
     Icon: SiTypescript,
     label: 'TypeScript',
-    accent: 'lavender' as const,
+    accent: 'teal' as const,
     delay: '0.6s',
     iconColor: '#3178C6',
   },
@@ -52,7 +53,7 @@ const techTiles = [
   {
     Icon: FaCss3Alt,
     label: 'CSS',
-    accent: 'lavender' as const,
+    accent: 'teal' as const,
     delay: '1s',
     iconColor: '#1572B6',
   },
@@ -66,7 +67,7 @@ const techTiles = [
   {
     Icon: SiExpo,
     label: 'Expo',
-    accent: 'lavender' as const,
+    accent: 'teal' as const,
     delay: '1.4s',
     iconColor: '#71d8c8',
   },
@@ -85,7 +86,7 @@ export default function About() {
 
   const stats = [
     { value: '3', label: 'Years Experience' },
-    { value: 'iOS & Android', label: 'Shipped Apps' },
+    { value: 'Web & Mobile', label: 'Platforms Shipped' },
     { value: 'AI + Realtime', label: 'Integrations' },
   ];
 
@@ -99,6 +100,25 @@ export default function About() {
           className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center"
         >
           <div className="order-2 lg:order-1 z-10">
+            <div className="flex items-center gap-3 mb-6">
+              <div className="relative w-11 h-11 shrink-0 overflow-hidden rounded-full ring-2 ring-tertiary/70">
+                <Image
+                  src="/images/nisha.jpeg"
+                  alt="Nisha Raju"
+                  fill
+                  sizes="44px"
+                  className="object-cover object-[center_18%]"
+                />
+              </div>
+              <div>
+                <p className="font-headline text-sm font-semibold leading-tight text-on-surface">
+                  Nisha Raju
+                </p>
+                <p className="font-code text-[11px] uppercase tracking-widest text-tertiary mt-0.5">
+                  Software Engineer
+                </p>
+              </div>
+            </div>
             <span className="font-label text-[12px] font-bold tracking-[0.1em] uppercase text-tertiary bg-tertiary/10 px-3 py-1 rounded-full inline-block mb-6">
               The Developer Behind The Code
             </span>
@@ -110,9 +130,9 @@ export default function About() {
               <p>
                 I&apos;m a{' '}
                 <span className="text-tertiary font-semibold">Software Engineer</span>{' '}
-                specializing in React Native, mobile, and web application
-                development, based in Hoshiarpur, India — with 3 years shipping
-                production apps across iOS and Android.
+                specializing in web and mobile application development, based
+                in Hoshiarpur, India — with 3 years shipping production
+                software across web, iOS and Android.
               </p>
               <p>
                 I build products in{' '}
@@ -143,7 +163,7 @@ export default function About() {
                 </span>
               </div>
               <div className="flex flex-col items-center">
-                <div className="w-16 h-16 rounded-full glass-panel flex items-center justify-center neo-brutal-shadow-lavender mb-3">
+                <div className="w-16 h-16 rounded-full glass-panel flex items-center justify-center neo-brutal-shadow-teal mb-3">
                   <span className="material-symbols-outlined text-secondary">
                     architecture
                   </span>
@@ -182,7 +202,7 @@ export default function About() {
                   className={`float-anim p-3 glass-panel rounded-xl flex flex-col items-center w-28 h-28 justify-center group hover:scale-110 transition-transform cursor-pointer ${
                     tech.accent === 'mint'
                       ? 'neo-brutal-shadow-mint'
-                      : 'neo-brutal-shadow-lavender'
+                      : 'neo-brutal-shadow-teal'
                   }`}
                   style={{ animationDelay: tech.delay }}
                 >

@@ -19,16 +19,39 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   title: 'Nisha Raju - Software Engineer',
   description:
-    'Software Engineer with 3 years shipping production React Native apps across iOS and Android in healthcare, social, and fintech domains.',
+    'Software Engineer with 3+ years building web and mobile products with React, React Native, Next.js and TypeScript — plus AI integrations across healthcare, social, and fintech domains.',
   keywords: [
     'Nisha Raju',
     'Software Engineer',
+    'React',
     'React Native',
+    'Next.js',
     'Expo',
-    'Mobile Developer',
     'TypeScript',
+    'AI Integration',
     'Portfolio',
   ],
+  openGraph: {
+    title: 'Nisha Raju - Software Engineer',
+    description:
+      'Software Engineer with 3+ years building web and mobile products with React, React Native, Next.js and TypeScript — plus AI integrations across healthcare, social, and fintech domains.',
+    type: 'website',
+    images: [
+      {
+        url: '/images/nisha.jpeg',
+        width: 1086,
+        height: 1448,
+        alt: 'Nisha Raju — Software Engineer',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Nisha Raju - Software Engineer',
+    description:
+      'Software Engineer with 3+ years building web and mobile products with React, React Native, Next.js and TypeScript — plus AI integrations across healthcare, social, and fintech domains.',
+    images: ['/images/nisha.jpeg'],
+  },
 };
 
 export default function RootLayout({
